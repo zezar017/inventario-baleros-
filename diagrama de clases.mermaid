@@ -1,0 +1,42 @@
+classDiagram
+    class Usuario {
+        <<abstract>>
+        +id: String
+        +nombre: String
+        +autenticar() : bool
+    }
+    
+    class Mecanico {
+        +registrarBaja()
+        +solicitarPiezas()
+    }
+    
+    class Encargado {
+        +reponerStock()
+        +generarReporte()
+    }
+    
+    class Balero {
+        +codigo: String
+        +descripcion: String
+        +stockMinimo: int
+        +stockActual: int
+        +ubicacion: String
+    }
+    
+    class Transaccion {
+        +id: String
+        +tipo: String["baja","solicitud"]
+        +cantidad: int
+        +maquinaDestino: String
+    }
+    
+    class Alerta {
+        +generarAlerta()
+        +enviarNotificacion()
+    }
+    
+    Usuario <|-- Mecanico
+    Usuario <|-- Encargado
+    Balero "1" --> "*" Transaccion
+    Balero "1" --> "0..1" Alerta
